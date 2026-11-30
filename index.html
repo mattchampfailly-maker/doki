@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Visual novel</title>
+<style>
+:root{--pk:#ffc2e2;--pk2:#ff8cc6;--pk3:#ff5fae;--ink:#5b2145;--wh:#fff;--soft:#fff0f8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;color:var(--ink);font:16px/1.5 "Trebuchet MS","Avenir Next",system-ui,sans-serif;background:var(--pk)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{display:none;flex:1;flex-direction:column;overflow:auto}
+.screen.on{display:flex}
+.dots{background:var(--pk) radial-gradient(circle,rgba(255,255,255,.85) 16%,transparent 17%) 0 0/44px 44px;animation:drift 30s linear infinite}
+@keyframes drift{to{background-position:44px 44px}}
+.card{background:rgba(255,255,255,.88);border:3px solid var(--wh);border-radius:22px;box-shadow:0 6px 0 var(--pk2)}
+.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--wh);border:3px solid var(--pk2);border-radius:14px;padding:11px 18px;cursor:pointer;text-align:left;transition:transform .12s,background .12s}
+.btn:hover,.btn:active,.btn.on{background:var(--pk2);color:var(--wh);transform:translateX(4px)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn:disabled{opacity:.5}
+.pad{padding:22px;max-width:640px;width:100%;margin:0 auto}
+.logo{font:italic 800 clamp(38px,11vw,64px)/1 "Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;color:var(--wh);text-shadow:3px 3px 0 var(--pk3),-2px -2px 0 var(--pk3),2px -2px 0 var(--pk3),-2px 2px 0 var(--pk3),0 7px 0 var(--pk3);margin:22px 0 6px;transform:rotate(-3deg)}
+.tag{color:var(--ink);font-weight:700;margin:0 0 22px}
+.menu{display:flex;flex-direction:column;gap:10px;max-width:300px}
+h2{margin:6px 0 14px;font-size:24px;color:var(--pk3)}
+.slot{display:flex;gap:8px;margin:10px 0}
+.slot .btn:first-child{flex:1}
+.slot small{display:block;font-weight:400;opacity:.8}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#err{color:#b0124f;font-weight:700;white-space:pre-wrap;margin-top:14px}
+#stage{flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center;background:#ffd9ee center/cover;overflow:hidden;transition:background-color .6s}
+#sprites{display:flex;gap:6px;align-items:flex-end}
+.sp{position:relative;width:104px;height:250px;margin-bottom:-30px;transition:transform .2s,filter .2s;filter:brightness(.82) saturate(.8)}
+.sp.on{transform:translateY(-8px);filter:none}
+.sp::before{content:"";position:absolute;left:26px;top:8px;width:52px;height:56px;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.1)}
+.sp::after{content:"";position:absolute;left:8px;top:70px;width:88px;height:190px;border-radius:44px 44px 0 0;background:var(--c);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
+.sp i{position:absolute;z-index:1;left:0;right:0;top:130px;text-align:center;font:700 13px/1 inherit;font-style:normal;color:var(--ink)}
+#aff{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap}
+#aff span{background:rgba(255,255,255,.9);border:2px solid var(--pk2);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+#choices{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:16px;background:rgba(91,33,69,.18)}
+#choices .btn{width:min(440px,100%);text-align:center}
+#box{position:relative;margin:26px 10px 8px;padding:20px 18px 12px;min-height:150px;background:rgba(255,255,255,.93);border:3px solid var(--pk2);border-radius:20px;box-shadow:0 5px 0 var(--pk2);cursor:pointer}
+#who{position:absolute;left:16px;top:-20px;min-width:96px;padding:2px 16px;background:var(--pk2);color:var(--wh);font-weight:800;border:3px solid var(--wh);border-radius:12px;text-align:center}
+#txt{white-space:pre-wrap;min-height:3.2em;max-width:70ch}
+#more{position:absolute;right:16px;bottom:44px;visibility:hidden;color:var(--pk3);animation:bob .9s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+#qm{display:flex;gap:4px;justify-content:flex-end;margin-top:8px}
+#qm button{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--pk3);padding:4px 8px;cursor:pointer;border-radius:8px}
+#qm button.on,#qm button:active{background:var(--pk3);color:var(--wh)}
+#hist{position:fixed;inset:0;display:none;flex-direction:column;background:rgba(91,33,69,.55);padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+#hist.on{display:flex}
+#hl{flex:1;overflow:auto;padding:14px 16px;margin-bottom:10px}
+#hl p{margin:0 0 12px}#hl b{color:var(--pk3)}
+.glitch{animation:g .22s 4}
+@keyframes g{0%{transform:none}25%{transform:translate(-5px,2px);filter:hue-rotate(90deg)}50%{transform:translate(5px,-2px);filter:invert(.8)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.glitch,.dots,#more{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="title" class="screen dots on">
+    <div class="pad">
+      <div class="logo">Titre du jeu</div>
+      <p class="tag">Terminale, dernière année.</p>
+      <div class="menu">
+        <button class="btn" id="mPlay">Jouer</button>
+        <button class="btn" id="mOpts">Options</button>
+      </div>
+      <div id="err"></div>
+    </div>
+  </section>
+  <section id="slots" class="screen dots">
+    <div class="pad card" style="margin-top:18px">
+      <h2>Parties</h2>
+      <div id="slotlist"></div>
+      <div class="row"><button class="btn" data-back>Retour</button></div>
+    </div>
+  </section>
+  <section id="opts" class="screen dots">
+    <div class="pad card" style="margin-top:18px">
+      <h2>Options</h2>
+      <b>Vitesse du texte</b>
+      <div class="row" id="speeds"></div>
+      <b>Sauvegardes</b>
+      <div class="row">
+        <button class="btn" id="exp">Exporter</button>
+        <button class="btn" id="imp">Importer</button>
+        <input id="file" type="file" accept="application/json" hidden>
+      </div>
+      <div id="err2"></div>
+      <div class="row"><button class="btn" data-back>Retour</button></div>
+    </div>
+  </section>
+  <section id="game" class="screen">
+    <div id="stage">
+      <div id="aff"></div>
+      <div id="sprites"></div>
+      <div id="choices"></div>
+    </div>
+    <div id="box">
+      <div id="who"></div>
+      <div id="txt"></div>
+      <div id="more">▼</div>
+      <div id="qm">
+        <button id="bHist">Historique</button>
+        <button id="bAuto">Auto</button>
+        <button id="bSkip">Passer</button>
+        <button id="bMenu">Menu</button>
+      </div>
+    </div>
+  </section>
+  <div id="hist"><div id="hl" class="card"></div><button class="btn" id="hClose">Fermer</button></div>
+</div>
+<script>
+/* Chapitres : chapters/ch1.json, ch2.json... chargés dans l'ordre jusqu'au premier manquant. */
+const $=s=>document.querySelector(s),K="vn_save_",NB=5,VER=1;
+const chapters=[];
+let S=null,slot=0,cur=null,loadErr="",tm=null,at=null,finishType=null,auto=false,skip=false;
+let opt={speed:25};
+try{Object.assign(opt,JSON.parse(localStorage.getItem("vn_opt")))}catch(e){}
+
+async function loadChapters(){
+  for(let i=1;;i++){
+    try{
+      const r=await fetch("chapters/ch"+i+".json?t="+Date.now());
+      if(!r.ok)break;
+      chapters.push(await r.json());
+    }catch(e){if(i===1)loadErr="Impossible de charger chapters/ch1.json. En local, utilise un serveur (python -m http.server) puis http://localhost:8000. Détail : "+e.message;break}
+  }
+  if(!chapters.length&&!loadErr)loadErr="chapters/ch1.json introuvable.";
+}
+function read(n){try{return JSON.parse(localStorage.getItem(K+n))}catch(e){return null}}
+function save(){S.last=Date.now();try{localStorage.setItem(K+slot,JSON.stringify(S))}catch(e){$("#err").textContent="Sauvegarde impossible : "+e.message}}
+function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
+function home(){stop();screen("title");$("#err").textContent=loadErr;$("#mPlay").disabled=!chapters.length}
+
+function slots(){
+  screen("slots");const box=$("#slotlist");box.innerHTML="";
+  for(let n=1;n<=NB;n++){
+    const d=read(n),row=document.createElement("div");row.className="slot";
+    const b=document.createElement("button");b.className="btn";
+    if(d){
+      b.innerHTML="Partie "+n+"<small>Chapitre "+(Math.min(d.ci,chapters.length-1)+1)+", "+new Date(d.last).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+"</small>";
+      b.onclick=()=>start(n,d);
+      const x=document.createElement("button");x.className="btn";x.textContent="Supprimer";
+      x.onclick=()=>{if(confirm("Supprimer la partie "+n+" ?")){localStorage.removeItem(K+n);slots()}};
+      row.append(b,x);
+    }else{b.innerHTML="Partie "+n+"<small>Vide, nouvelle partie</small>";b.onclick=()=>start(n,null);row.append(b)}
+    box.append(row);
+  }
+}
+function opts(){
+  screen("opts");const sp=$("#speeds");sp.innerHTML="";
+  [["Lent",55],["Normal",25],["Instantané",0]].forEach(([l,v])=>{
+    const b=document.createElement("button");b.className="btn"+(opt.speed===v?" on":"");b.textContent=l;
+    b.onclick=()=>{opt.speed=v;try{localStorage.setItem("vn_opt",JSON.stringify(opt))}catch(e){}opts()};sp.append(b);
+  });
+}
+function start(n,d){
+  slot=n;
+  S=d||{v:VER,ci:0,scene:null,pc:0,bg:"#ffd9ee",show:[],aff:{},flag:{},hist:[],log:[],last:Date.now()};
+  S.log=S.log||[];S.gap=(Date.now()-S.last)/36e5; /* heures depuis la dernière session, condition "gap" */
+  auto=skip=false;sync();screen("game");go();
+}
+function cond(c){
+  const[k,o,v]=c,p=k.split(".");
+  const x=p[0]==="aff"?(S.aff[p[1]]||0):p[0]==="flag"?S.flag[p[1]]:S[p[0]];
+  switch(o){case">=":return x>=v;case"<=":return x<=v;case">":return x>v;case"<":return x<v;case"==":return x==v;case"!=":return x!=v}
+  return false;
+}
+function go(){
+  for(let g=0;g<500;g++){
+    const c=chapters[S.ci];if(!c)return fin();
+    if(!S.scene)S.scene=c.start;
+    const sc=c.scenes[S.scene];
+    if(!sc){draw({text:"Scène introuvable : "+S.scene,end:true});return}
+    const s=sc[S.pc];
+    if(!s){S.ci++;S.scene=null;S.pc=0;continue}
+    if(s.bg)S.bg=s.bg;
+    if(s.show)S.show=s.show;
+    if(s.aff&&s.text===undefined){for(const k in s.aff)S.aff[k]=(S.aff[k]||0)+s.aff[k]}
+    if(s.set&&s.text===undefined&&!s.choice)Object.assign(S.flag,s.set);
+    if(s.fx==="glitch"){const a=$("#app");a.classList.remove("glitch");void a.offsetWidth;a.classList.add("glitch")}
+    if(s.if){if(cond(s.if)){S.scene=s.goto;S.pc=0}else S.pc++;continue}
+    if(s.goto&&s.text===undefined&&!s.choice){S.scene=s.goto;S.pc=0;continue}
+    if(s.end){S.ci++;S.scene=null;S.pc=0;continue}
+    if(s.text!==undefined||s.choice){draw(s);save();return}
+    S.pc++;
+  }
+}
+function fin(){draw({text:"À suivre…",end:true});S.scene=null;S.pc=0;save()}
+function color(n){let h=7;for(const ch of n)h=(h*31+ch.charCodeAt(0))|0;return"hsl("+(Math.abs(h)%360)+",75%,78%)"}
+function stop(){clearTimeout(tm);clearTimeout(at);finishType=null}
+function draw(s){
+  stop();cur=s;
+  const st=$("#stage"),b=S.bg||"#ffd9ee";
+  if(/^(#|hsl|rgb|linear)/.test(b)){st.style.backgroundImage="none";st.style.backgroundColor=b}else st.style.backgroundImage="url("+b+")";
+  $("#sprites").innerHTML=(S.show||[]).map(n=>'<div class="sp'+(n===s.say?" on":"")+'" style="--c:'+color(n)+'"><i>'+n+'</i></div>').join("");
+  $("#aff").innerHTML=S.flag.hideAff?"":Object.keys(S.aff).map(k=>"<span>♥ "+k+" "+S.aff[k]+"</span>").join("");
+  const w=$("#who");w.textContent=s.say||"";w.style.display=s.say?"":"none";
+  const ch=$("#choices");ch.innerHTML="";ch.style.display="none";$("#more").style.visibility="hidden";
+  (s.choice||[]).forEach(o=>{const x=document.createElement("button");x.className="btn";x.textContent=o.t;x.onclick=e=>{e.stopPropagation();pick(o)};ch.append(x)});
+  if(s.text){const l=S.log[S.log.length-1],wh=s.say||"";if(!l||l.t!==s.text||l.w!==wh)S.log.push({w:wh,t:s.text});if(S.log.length>80)S.log.shift()}
+  type(s.text||"",()=>{
+    if(s.choice){ch.style.display="flex";skip=auto=false;sync()}
+    else if(!s.end){$("#more").style.visibility="visible";if(skip)at=setTimeout(adv,90);else if(auto)at=setTimeout(adv,1600)}
+  });
+}
+function type(text,cb){
+  const el=$("#txt"),sp=skip?0:opt.speed;let i=0;
+  const end=()=>{clearTimeout(tm);finishType=null;el.textContent=text;cb()};
+  const tick=()=>{if(i>=text.length)return end();i++;el.textContent=text.slice(0,i);tm=setTimeout(tick,sp)};
+  el.textContent="";
+  if(!sp)return end();
+  finishType=end;tick();
+}
+function adv(){if(!cur||cur.choice||cur.end)return;S.pc++;go()}
+function pick(o){
+  if(o.aff)for(const k in o.aff)S.aff[k]=(S.aff[k]||0)+o.aff[k];
+  if(o.set)Object.assign(S.flag,o.set);
+  S.hist.push({c:S.ci,s:S.scene,t:o.t});
+  if(o.goto){S.scene=o.goto;S.pc=0}else S.pc++;
+  go();
+}
+function sync(){$("#bAuto").classList.toggle("on",auto);$("#bSkip").classList.toggle("on",skip)}
+$("#box").onclick=()=>{if(finishType)finishType();else adv()};
+$("#qm").onclick=e=>e.stopPropagation();
+$("#bAuto").onclick=()=>{auto=!auto;skip=false;sync();if(auto&&!finishType)adv()};
+$("#bSkip").onclick=()=>{skip=!skip;auto=false;sync();if(skip){if(finishType)finishType();else adv()}};
+$("#bMenu").onclick=()=>{if(S)save();home()};
+$("#bHist").onclick=()=>{
+  $("#hl").innerHTML=S.log.map(l=>"<p>"+(l.w?"<b>"+l.w+"</b><br>":"")+l.t.replace(/</g,"&lt;")+"</p>").join("")||"<p>Rien pour l’instant.</p>";
+  $("#hist").classList.add("on");$("#hl").scrollTop=1e6;
+};
+$("#hClose").onclick=()=>$("#hist").classList.remove("on");
+$("#mPlay").onclick=slots;$("#mOpts").onclick=opts;
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=home);
+$("#exp").onclick=()=>{
+  const o={};for(let n=1;n<=NB;n++){const d=read(n);if(d)o[n]=d}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));
+  a.download="sauvegardes.json";a.click();
+};
+$("#imp").onclick=()=>$("#file").click();
+$("#file").onchange=async e=>{
+  try{
+    const o=JSON.parse(await e.target.files[0].text());
+    for(const n in o){if(+n>=1&&+n<=NB)localStorage.setItem(K+n,JSON.stringify(o[n]))}
+    $("#err2").textContent="Sauvegardes importées.";
+  }catch(err){$("#err2").textContent="Import impossible : "+err.message}
+  e.target.value="";
+};
+loadChapters().then(home);
+</script>
+</body>
+</html>
