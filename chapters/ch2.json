@@ -1,0 +1,61 @@
+{
+ "lignes": [
+  {
+   "t": "Le lendemain. Le lycée est trop silencieux.",
+   "lieu": "cour"
+  },
+  {
+   "n": "Hugo",
+   "e": "triste",
+   "t": "Vous avez vu les messages ? Maëva... on l'a retrouvée ce matin."
+  },
+  {
+   "n": "Léa",
+   "e": "surprise",
+   "t": "Non. C'est pas possible, on était avec elle hier soir."
+  },
+  {
+   "n": "Inès",
+   "e": "peur",
+   "t": "Qu'est-ce qui s'est passé ? Quelqu'un sait quelque chose ?"
+  },
+  {
+   "n": "Jade",
+   "e": "triste",
+   "t": "La police parle d'agression. C'est tout ce qu'ils disent."
+  },
+  {
+   "n": "Léa",
+   "e": "colere",
+   "t": "Une agression ? Par qui ? Ici ?"
+  },
+  {
+   "n": "Hugo",
+   "e": "honteux",
+   "t": "J'aurais dû la raccompagner. Elle était seule."
+  },
+  {
+   "n": "Inès",
+   "e": "triste",
+   "t": "C'est pas ta faute, Hugo."
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Elle a filmé toute la soirée. Son téléphone doit bien contenir quelque chose."
+  },
+  {
+   "n": "Léa",
+   "e": "peur",
+   "t": "Et si c'était quelqu'un qu'on connaît ?"
+  },
+  {
+   "n": "Hugo",
+   "e": "neutre",
+   "t": "Arrête, Léa. Personne ici n'aurait fait ça."
+  },
+  {
+   "t": "Personne ne répond. Chacun regarde ailleurs."
+  }
+ ]
+}

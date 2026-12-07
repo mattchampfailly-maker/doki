@@ -1,0 +1,103 @@
+{
+ "lignes": [
+  {
+   "t": "Dernier trimestre de terminale. Le café en face du lycée, comme tous les jeudis.",
+   "lieu": "coffee"
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Ah, vous voilà. J'ai gardé la grande table, ça m'a coûté deux regards noirs."
+  },
+  {
+   "n": "Léa",
+   "e": "content",
+   "t": "Merci Hugo, tu es un héros. On commande ? Je meurs de faim."
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Tu dis ça tous les jeudis."
+  },
+  {
+   "n": "Léa",
+   "e": "colere",
+   "t": "Et tous les jeudis j'ai raison."
+  },
+  {
+   "n": "Maëva",
+   "e": "surprise",
+   "t": "Ne bougez pas, je filme !"
+  },
+  {
+   "n": "Inès",
+   "e": "honteux",
+   "t": "Maëva, pas moi dans le cadre, s'il te plaît."
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Trop tard, tu es magnifique."
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Allez, on trinque. À la fin de l'année."
+  },
+  {
+   "n": "Jade",
+   "e": "content",
+   "t": "À la fin de l'année. Et à la mention que je vais décrocher."
+  },
+  {
+   "n": "Léa",
+   "e": "triste",
+   "t": "Dis pas ça, on dirait un adieu."
+  },
+  {
+   "n": "Hugo",
+   "e": "surprise",
+   "t": "Hé, on se voit tous les jours, je vous rappelle."
+  },
+  {
+   "t": "La soirée passe vite. Chacun rentre de son côté.",
+   "lieu": "stop"
+  },
+  {
+   "t": "Plus tard, Maëva marche seule dans une rue vide.",
+   "lieu": "portail"
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Elle va adorer cette vidéo, Inès."
+  },
+  {
+   "n": "Maëva",
+   "e": "neutre",
+   "t": "Hein ? Il y a quelqu'un ?"
+  },
+  {
+   "n": "Maëva",
+   "e": "surprise",
+   "t": "Toi ? Qu'est-ce que tu fais là ?"
+  },
+  {
+   "n": "…",
+   "t": "…",
+   "lieu": "c.portail"
+  },
+  {
+   "n": "Maëva",
+   "e": "peur",
+   "t": "Pourquoi tu me regardes comme ça ? Arrête..."
+  },
+  {
+   "n": "…",
+   "t": "…"
+  },
+  {
+   "t": "Le téléphone de Maëva tombe. L'écran reste allumé quelques secondes, puis plus rien."
+  }
+ ]
+}
