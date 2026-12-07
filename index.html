@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yurei</title>
+<style>
+  :root {
+    --duree: 18s;      /* plus grand = plus lent */
+    --zoom: 1.05;
+    --dep: 1%;
+    --marge: -6%;      /* doit rester plus grand que zoom + déplacement */
+    --transp: 0.8;     /* opacité des cadres : 1 = opaque, plus petit = on voit mieux le fond */
+    --texte: #7a0030;  /* couleur du texte dans les cadres */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #000; font-family: sans-serif; color: #fff; }
+
+  #menu { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
+  .fond {
+    position: absolute; inset: var(--marge);
+    background: url("place/overlay/menu-room.PNG") center / cover no-repeat;
+    animation: camera var(--duree) ease-in-out infinite;
+    will-change: transform;
+  }
+  #stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
+  /* image 1024x1536 (2:3) : taille fixée par le CSS pour que les % collent à l'image */
+  #cadre {
+    position: relative;
+    width: min(100vw, calc(100dvh * 2 / 3));
+    aspect-ratio: 2 / 3;
+    container-type: inline-size;
+  }
+  #cadre img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: var(--transp); pointer-events: none; user-select: none; -webkit-user-drag: none;
+  }
+  .zone, .titre {
+    position: absolute; left: var(--x, 8.4%); top: var(--y); width: var(--w, 83.2%); height: var(--h);
+    display: flex; justify-content: center; align-items: center;
+    color: var(--texte); font-weight: bold; font-size: var(--fs, 7cqw);
+  }
+  .titre { pointer-events: none; letter-spacing: .15em; }
+  .zone {
+    background: transparent; border: 0; border-radius: 5cqw; cursor: pointer; font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .zone.choisi { box-shadow: 0 0 0 .6cqw #fff, 0 0 3cqw 1cqw rgba(255,255,255,.7); }
+  .zone:active { background: rgba(255,255,255,.2); }
+  body.debug .zone, body.debug .titre { outline: 2px dashed red; }
+
+  @keyframes camera {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    25% { transform: scale(1.03) translate(calc(var(--dep) * -1), calc(var(--dep) * .5)); }
+    50% { transform: scale(var(--zoom)) translate(0, var(--dep)); }
+    75% { transform: scale(1.03) translate(var(--dep), calc(var(--dep) * .5)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .fond { animation: none; } }
+
+  /* Écran de jeu */
+  #jeu { position: fixed; inset: 0; background: #111 center / cover no-repeat; display: none; }
+  #jeu.on { display: block; }
+  #sprite { position: absolute; left: 0; right: 0; top: 8%; bottom: 30%; display: flex; justify-content: center; align-items: flex-end; }
+  #sprite img { max-height: 100%; max-width: 100%; display: none; }
+
+  /* Barre du haut (bar.png 536x67) : jauge PA dans la pilule, Settings à droite */
+  #bar {
+    position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+    width: min(94vw, 640px); aspect-ratio: 536 / 67;
+    background: url("place/overlay/bar.png") center / 100% 100% no-repeat;
+    container-type: inline-size;
+  }
+  #pa-slot { position: absolute; left: 12.1%; top: 21%; width: 25%; height: 58%; border-radius: 99px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #pa-fill { position: absolute; left: 0; top: 0; height: 100%; width: 100%; background: #7b5ec9; }
+  #pa-txt { position: relative; font-size: 4.2cqw; font-weight: bold; color: #fff; text-shadow: 0 0 3px #2d1f5e; }
+  #btn-set { position: absolute; left: 60%; top: 8%; width: 39%; height: 84%; background: transparent; border: 0; border-radius: 99px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #btn-set:active { background: rgba(255,255,255,.3); }
+
+  /* Onglet du nom (tab.png 389x68) et panneau de texte (panel.png) */
+  #nom {
+    position: absolute; left: 3%; bottom: calc(29% + env(safe-area-inset-bottom));
+    width: min(42vw, 220px); aspect-ratio: 389 / 68;
+    background: url("place/overlay/tab.png") center / 100% 100% no-repeat;
+    display: none; justify-content: center; align-items: center;
+    color: #2d1f5e; font-weight: bold; font-size: 16px;
+  }
+  #boite {
+    position: absolute; left: 3%; right: 3%; bottom: calc(3% + env(safe-area-inset-bottom)); height: 26%;
+    border: 24px solid transparent; border-image: url("place/overlay/panel.png") 60 fill / 24px stretch;
+    padding: 0 6px; overflow: auto; color: #2d1f5e; font-size: 17px; line-height: 1.4;
+  }
+
+    #message { position: fixed; left: 50%; bottom: 5%; transform: translateX(-50%); padding: 10px 16px; background: rgba(0,0,0,.8); border: 1px solid #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 20; }
+  #message.visible { opacity: 1; }
+
+  #params { position: fixed; inset: 0; display: none; justify-content: center; align-items: center; background: rgba(0,0,0,.85); z-index: 10; }
+  #params.ouvert { display: flex; }
+  #params .boite { width: min(90vw, 360px); padding: 20px; background: #111; border: 2px solid #fff; border-radius: 8px; }
+  #params button { margin-top: 12px; width: 100%; padding: 12px; font-size: 16px; color: #fff; background: transparent; border: 2px solid #fff; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <div id="menu">
+    <div class="fond"></div>
+    <div id="stage">
+      <div id="cadre">
+        <img src="place/overlay/menu_tableaux.png" alt="" draggable="false">
+        <div class="titre" style="--x:7.5%; --w:84.3%; --y:4.1%; --h:8.4%; --fs:9cqw">YUREI</div>
+        <button class="zone" data-action="nouvelle" style="--y:23.4%; --h:16.1%">Nouvelle partie</button>
+        <button class="zone" data-action="saves"    style="--y:41%;   --h:15.3%">Saves</button>
+        <button class="zone" data-action="params"   style="--y:57.6%; --h:15.3%">Settings</button>
+        <button class="zone" data-action="ok"       style="--x:24.4%; --w:51.3%; --y:87.8%; --h:6.6%; --fs:6cqw">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="jeu">
+    <div id="bar">
+      <div id="pa-slot"><div id="pa-fill"></div><span id="pa-txt"></span></div>
+      <button id="btn-set" aria-label="Settings"></button>
+    </div>
+    <div id="sprite"><img alt=""></div>
+    <div id="nom"></div>
+    <div id="boite"><span id="texte"></span></div>
+  </div>
+
+  <div id="message"></div>
+  <div id="params">
+    <div class="boite">
+      <h2>Settings</h2>
+      <p style="margin-top:10px">À remplir (volume, vitesse du texte...).</p>
+      <button id="btn-menu">Menu principal</button>
+      <button id="btn-fermer">Fermer</button>
+    </div>
+  </div>
+
+<script src="pa.js"></script>
+<script src="persos.js"></script>
+<script>
+  if (location.search.includes("debug")) document.body.classList.add("debug");
+
+  const BASE = "place/";
+  const CLE = "yurei_save";
+  const CH = {};                  // chapitres chargés depuis chapters/chN.json
+  const $ = s => document.querySelector(s);
+
+  let chap = 1, i = 0, lignes = [], choix = null, timerMsg;
+  const bag = {}, dernier = {};
+
+  function msg(t) {
+    $("#message").textContent = t;
+    $("#message").classList.add("visible");
+    clearTimeout(timerMsg);
+    timerMsg = setTimeout(() => $("#message").classList.remove("visible"), 2000);
+  }
+
+  // Tous les sprites de l'émotion sortent avant qu'un revienne, jamais deux fois de suite le même
+  function sprite(nom, emo) {
+    const p = PERSOS[nom];
+    if (!p || !p.e[emo]) return null;
+    const k = nom + emo;
+    if (!bag[k] || !bag[k].length) {
+      bag[k] = [...p.e[emo]].sort(() => Math.random() - 0.5);
+      if (bag[k].length > 1 && bag[k][bag[k].length - 1] === dernier[k]) bag[k].reverse();
+    }
+    const n = bag[k].pop();
+    dernier[k] = n;
+    return BASE + "characters/" + p.dossier + "/" + p.pre + (p.pad ? String(n).padStart(2, "0") : n) + ".png";
+  }
+
+  // Lieu : dernier champ "lieu" rencontré. "coffee" -> place/coffee.JPG, "c.class" -> place/cursed/c.class.png
+  function fondLieu() {
+    let lieu = null;
+    for (let k = i; k >= 0 && !lieu; k--) lieu = lignes[k].lieu;
+    if (!lieu) return "none";
+    const url = lieu.startsWith("c.") ? BASE + "cursed/" + lieu + ".png" : BASE + lieu + ".JPG";
+    return 'url("' + url + '")';
+  }
+
+  function afficher() {
+    const l = lignes[i];
+    $("#jeu").style.backgroundImage = fondLieu();
+    $("#nom").textContent = l.n || "";
+    $("#nom").style.display = l.n ? "flex" : "none";
+    $("#texte").textContent = l.t;
+    const src = l.e ? sprite(l.n, l.e) : null;
+    const im = $("#sprite img");
+    if (src) { im.src = src; im.style.display = "block"; } else im.style.display = "none";
+  }
+
+  function charger(n, cb) {
+    if (CH[n]) return cb(true);
+    fetch("chapters/ch" + n + ".json")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => { CH[n] = d.lignes; cb(true); })
+      .catch(() => cb(false));
+  }
+
+  function demarrerChap(n, ligne = 0) {
+    charger(n, ok => {
+      if (!ok) { lignes = [{ t: "Suite à venir." }]; i = 0; afficher(); return; }
+      chap = n; lignes = CH[n]; i = ligne;
+      $("#menu").style.display = "none";
+      $("#jeu").classList.add("on");
+      afficher(); sauver();
+    });
+  }
+
+  function sauver() {
+    try { localStorage.setItem(CLE, JSON.stringify({ chap, i, pa: PA.exporter() })); } catch (e) {}
+  }
+
+  function avancer() {
+    if (!PA.depenser()) { msg("Plus de PA, attends un peu"); return; }
+    if (i < lignes.length - 1) { i++; afficher(); sauver(); }
+    else demarrerChap(chap + 1);
+  }
+
+  function nouvellePartie() {
+    PA.importer({ pa: PA_MAX, dernierTick: Date.now() });
+    demarrerChap(1, 0);
+  }
+
+  function chargerSave() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+    if (!s) { msg("Aucune sauvegarde"); return; }
+    PA.importer(s.pa);
+    demarrerChap(s.chap, s.i);
+  }
+
+  const zones = document.querySelectorAll(".zone");
+  function selectionner(a) {
+    choix = a;
+    zones.forEach(z => z.classList.toggle("choisi", z.dataset.action === a));
+  }
+  zones.forEach(z => z.addEventListener("click", () => {
+    const a = z.dataset.action;
+    if (a === "nouvelle" || a === "saves") selectionner(a);
+    else if (a === "params") { selectionner(null); $("#params").classList.add("ouvert"); }
+    else if (a === "ok") {
+      const c = choix;
+      selectionner(null);
+      if (c === "nouvelle") nouvellePartie();
+      else if (c === "saves") chargerSave();
+      else msg("Choisis d'abord une option");
+    }
+  }));
+
+  $("#jeu").addEventListener("click", avancer);
+  $("#btn-set").addEventListener("click", e => { e.stopPropagation(); $("#params").classList.add("ouvert"); });
+  $("#btn-fermer").addEventListener("click", () => $("#params").classList.remove("ouvert"));
+  $("#btn-menu").addEventListener("click", () => location.reload());
+
+  PA.onChange = v => {
+    $("#pa-fill").style.width = (v / PA_MAX * 100) + "%";
+    $("#pa-txt").textContent = v;
+  };
+  PA.demarrer();
+</script>
+</body>
+</html>
