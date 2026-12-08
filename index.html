@@ -140,8 +140,8 @@
   if (location.search.includes("debug")) document.body.classList.add("debug");
   document.documentElement.style.setProperty("--ratio", RATIO);
 
-  const SPRITE_GAP = 1.5;         // espace (% de la hauteur) entre le bas des sprites et le haut du panneau de texte
-  const WEBP = false;             // true après avoir lancé optimiser.py (images .webp beaucoup plus légères)
+  const SPRITE_GAP = 0;         // espace (% de la hauteur) entre le bas des sprites et le haut du panneau de texte
+  const WEBP = true;             // true après avoir lancé optimiser.py (images .webp beaucoup plus légères)
   const BASE = "place/", CLE = "yurei_save";
   const CH = {};
   const $ = s => document.querySelector(s);
