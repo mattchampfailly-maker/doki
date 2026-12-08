@@ -1,0 +1,495 @@
+{
+ "lignes": [
+  {
+   "t": "Lundi, 8h05. Dernier trimestre de terminale, nouveau lycée. Tu as déménagé en plein milieu de l'année et tu ne connais personne.",
+   "lieu": "classroom",
+   "h": "08:05"
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Salut ! T'es le nouveau, c'est ça ? Moi c'est Hugo, le délégué. L'accueil des nouveaux, c'est officiellement mon boulot."
+  },
+  {
+   "n": "Hugo",
+   "e": "neutre",
+   "t": "Officieusement aussi, remarque. Il y a une place libre à côté de moi, si tu veux."
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Alors, tu t'installes ?",
+   "choix": [
+    {
+     "t": "Avec plaisir, merci.",
+     "flag": "hugo_ami"
+    },
+    {
+     "t": "Je préfère rester près de la fenêtre."
+    }
+   ]
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Parfait. Ici on s'entend tous bien, tu verras.",
+   "si": "hugo_ami"
+  },
+  {
+   "n": "Hugo",
+   "e": "neutre",
+   "t": "Pas de souci. Si t'as besoin de quoi que ce soit, je suis juste là.",
+   "si": "!hugo_ami"
+  },
+  {
+   "n": "Léa",
+   "e": "surprise",
+   "t": "Pardon, pardon ! Je suis en retard, ne dites rien à personne !"
+  },
+  {
+   "n": "Léa",
+   "e": "content",
+   "t": "Oh, un nouveau ? Moi c'est Léa. Tu fais du sport ? Non ? Tu devrais, on manque toujours de monde."
+  },
+  {
+   "n": "Léa",
+   "e": "content",
+   "t": "Allez, dis-moi que tu viens courir avec nous un de ces jours.",
+   "choix": [
+    {
+     "t": "Pourquoi pas, mais je suis nul.",
+     "love": {
+      "Léa": 10
+     }
+    },
+    {
+     "t": "Plutôt les livres, désolé.",
+     "love": {
+      "Léa": -5
+     }
+    },
+    {
+     "t": "Je réfléchis..."
+    }
+   ]
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Léa, tu parles trop fort. Le prof arrive."
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Salut. Jade. Si tu galères en maths, demande-moi. Ne demande pas à Léa."
+  },
+  {
+   "n": "Léa",
+   "e": "colere",
+   "t": "Hé !"
+  },
+  {
+   "t": "Premier cours. Tu retiens trois prénoms et une impression : l'ambiance est plutôt bonne ici."
+  },
+  {
+   "t": "10h05. La sonnerie. Dans le couloir, quelqu'un te rentre dedans.",
+   "lieu": "couloir",
+   "h": "10:05"
+  },
+  {
+   "n": "Inès",
+   "e": "surprise",
+   "t": "Oh ! Pardon ! Mes livres..."
+  },
+  {
+   "n": "Inès",
+   "e": "honteux",
+   "t": "Je suis tellement maladroite...",
+   "choix": [
+    {
+     "t": "Je t'aide à ramasser.",
+     "love": {
+      "Inès": 15
+     },
+     "flag": "ines_aide"
+    },
+    {
+     "t": "Fais un peu attention.",
+     "love": {
+      "Inès": -10
+     }
+    },
+    {
+     "t": "Je continue mon chemin.",
+     "love": {
+      "Inès": -5
+     }
+    }
+   ]
+  },
+  {
+   "n": "Inès",
+   "e": "honteux",
+   "t": "Merci... Personne ne s'arrête jamais, d'habitude.",
+   "si": "ines_aide"
+  },
+  {
+   "n": "Inès",
+   "e": "neutre",
+   "t": "Je suis à la bibliothèque presque tous les midis. Si tu as envie de calme.",
+   "si": "ines_aide"
+  },
+  {
+   "n": "Inès",
+   "e": "triste",
+   "t": "...Laisse, ce n'est pas grave.",
+   "si": "!ines_aide"
+  },
+  {
+   "t": "12h20. La cantine est pleine à craquer. Tu cherches une table.",
+   "lieu": "self",
+   "h": "12:20"
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Hé, le nouveau ! Viens, il y a de la place par ici !",
+   "choix": [
+    {
+     "t": "Rejoindre Maëva et Hugo.",
+     "love": {
+      "Maëva": 10
+     },
+     "flag": "table_maeva"
+    },
+    {
+     "t": "Rejoindre Jade, un peu à l'écart.",
+     "love": {
+      "Jade": 10
+     },
+     "flag": "table_jade"
+    },
+    {
+     "t": "Manger seul, au calme.",
+     "flag": "seul"
+    }
+   ]
+  },
+  {
+   "n": "Maëva",
+   "e": "surprise",
+   "t": "Attends, bouge pas, je te filme pour mon story : « le nouveau découvre la cantine ».",
+   "si": "table_maeva"
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Allez, souris !",
+   "choix": [
+    {
+     "t": "Je souris à la caméra.",
+     "love": {
+      "Maëva": 10
+     },
+     "flag": "maeva_ok"
+    },
+    {
+     "t": "Éteins ça, s'il te plaît.",
+     "love": {
+      "Maëva": -10
+     },
+     "flag": "maeva_refus"
+    }
+   ],
+   "si": "table_maeva"
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Trop mignon ! Je poste ça ce soir.",
+   "si": "maeva_ok"
+  },
+  {
+   "n": "Maëva",
+   "e": "honteux",
+   "t": "Pardon, j'avais pas réfléchi. Je supprime tout de suite.",
+   "si": "maeva_refus"
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Tu t'assois ? Bon. Je ne parle pas beaucoup en mangeant.",
+   "si": "table_jade"
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Tu veux vraiment réviser les maths avec moi ce soir ?",
+   "choix": [
+    {
+     "t": "Oui, avec plaisir.",
+     "love": {
+      "Jade": 15
+     },
+     "flag": "jade_revise"
+    },
+    {
+     "t": "Une autre fois.",
+     "love": {
+      "Jade": -5
+     }
+    }
+   ],
+   "si": "table_jade"
+  },
+  {
+   "t": "Tu manges seul, dans le brouhaha. Personne ne te le reproche, mais personne ne vient non plus.",
+   "si": "seul"
+  },
+  {
+   "t": "14h10. Heure d'étude. Tu pousses la porte de la bibliothèque.",
+   "lieu": "cdi",
+   "h": "14:10"
+  },
+  {
+   "n": "Inès",
+   "e": "content",
+   "t": "Tu es venu... Je gardais cette table, tu peux t'asseoir.",
+   "si": "ines_aide"
+  },
+  {
+   "n": "Inès",
+   "e": "neutre",
+   "t": "Il y a un examen blanc la semaine prochaine. Tu veux réviser avec moi ?",
+   "choix": [
+    {
+     "t": "Bien sûr.",
+     "love": {
+      "Inès": 10
+     },
+     "flag": "ines_revise"
+    },
+    {
+     "t": "Pas aujourd'hui."
+    }
+   ],
+   "si": "ines_aide"
+  },
+  {
+   "t": "Inès est plongée dans un livre. Elle ne lève pas la tête et tu n'oses pas la déranger.",
+   "si": "!ines_aide"
+  },
+  {
+   "t": "15h40. Dans la cour, sous le grand arbre, Léa s'étire comme si de rien n'était.",
+   "lieu": "cour",
+   "h": "15:40"
+  },
+  {
+   "n": "Léa",
+   "e": "content",
+   "t": "Tu viens enfin ! Cinq tours de cour, c'est pas la mort, promis.",
+   "si": "Léa>=40"
+  },
+  {
+   "n": "Léa",
+   "e": "neutre",
+   "t": "Ah, t'es là. Tu venais me voir ou juste traîner ?",
+   "si": "Léa<40"
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Ce soir, café en face du lycée. Tout le monde vient. Même Jade, il paraît."
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Tu viens ?",
+   "choix": [
+    {
+     "t": "Évidemment.",
+     "flag": "cafe"
+    },
+    {
+     "t": "Une autre fois."
+    }
+   ]
+  },
+  {
+   "t": "Léa t'attrape par la manche et ne te lâche plus. Tu iras au café, que ça te plaise ou non.",
+   "si": "!cafe"
+  },
+  {
+   "t": "17h30. Le café en face du lycée. Une table pour six, des rires, de la mousse de lait partout.",
+   "lieu": "coffee",
+   "h": "17:30"
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Et voilà notre nouveau membre officiel du groupe !"
+  },
+  {
+   "n": "Jade",
+   "e": "content",
+   "t": "Officiel ? On n'a pas voté."
+  },
+  {
+   "n": "Léa",
+   "e": "content",
+   "t": "À l'unanimité, Jade."
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Il reste deux places, à côté de qui tu t'assois ?",
+   "choix": [
+    {
+     "t": "À côté de Léa.",
+     "love": {
+      "Léa": 10
+     },
+     "flag": "place_lea"
+    },
+    {
+     "t": "À côté d'Inès.",
+     "love": {
+      "Inès": 10
+     },
+     "flag": "place_ines"
+    },
+    {
+     "t": "À côté de Maëva.",
+     "love": {
+      "Maëva": 10
+     },
+     "flag": "place_maeva"
+    },
+    {
+     "t": "À côté de Jade.",
+     "love": {
+      "Jade": 10
+     },
+     "flag": "place_jade"
+    }
+   ]
+  },
+  {
+   "n": "Léa",
+   "e": "content",
+   "t": "Enfin quelqu'un qui sait rire ! Je te donne la moitié de mon cookie.",
+   "si": "place_lea"
+  },
+  {
+   "n": "Inès",
+   "e": "honteux",
+   "t": "Oh... d'accord. Je ne mords pas, promis.",
+   "si": "place_ines"
+  },
+  {
+   "n": "Maëva",
+   "e": "surprise",
+   "t": "Ne bouge pas, je te prends en photo avec ton cappuccino !",
+   "si": "place_maeva"
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Hm. Tu es courageux. Je critique tout ce que les gens commandent.",
+   "si": "place_jade"
+  },
+  {
+   "t": "Le ton change doucement, comme un nuage devant le soleil. Rien de grave. Presque rien."
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Léa, c'est la troisième fois que tu me prends mon sucre. Je compte."
+  },
+  {
+   "n": "Léa",
+   "e": "colere",
+   "t": "Oh, ça va, c'est pas un trésor, c'est du sucre !"
+  },
+  {
+   "n": "Jade",
+   "e": "colere",
+   "t": "C'est le principe. Tu prends toujours tout sans demander."
+  },
+  {
+   "n": "Inès",
+   "e": "honteux",
+   "t": "Maëva, tu filmes encore ? Je t'ai déjà demandé d'arrêter quand je suis là."
+  },
+  {
+   "n": "Maëva",
+   "e": "surprise",
+   "t": "Mais t'es même pas dans le cadre ! Enfin, un peu. Détends-toi, c'est pas la fin du monde."
+  },
+  {
+   "n": "Inès",
+   "e": "colere",
+   "t": "Tu dis toujours ça. Et après, c'est partout sur internet."
+  },
+  {
+   "n": "Hugo",
+   "e": "honteux",
+   "t": "Les filles, on est là pour passer un bon moment, non ?"
+  },
+  {
+   "n": "Jade",
+   "e": "neutre",
+   "t": "Toi, tu dis toujours ça, Hugo. Ça t'évite de choisir un camp."
+  },
+  {
+   "n": "Hugo",
+   "e": "triste",
+   "t": "C'est pas juste..."
+  },
+  {
+   "n": "Maëva",
+   "e": "neutre",
+   "t": "Moi au moins je dis les choses en face. Contrairement à certains qui gardent des secrets."
+  },
+  {
+   "n": "Léa",
+   "e": "neutre",
+   "t": "Quels secrets ?"
+  },
+  {
+   "n": "Maëva",
+   "e": "content",
+   "t": "Rien, rien. Je plaisante."
+  },
+  {
+   "n": "Inès",
+   "e": "peur",
+   "t": "..."
+  },
+  {
+   "t": "Personne ne relève. Léa rit un peu trop fort et tout le monde fait comme si de rien n'était."
+  },
+  {
+   "t": "Tu croyais qu'ils s'entendaient tous. Ils s'entendent, sûrement. Mais pas tout le temps, ni sur tout."
+  },
+  {
+   "n": "Hugo",
+   "e": "content",
+   "t": "Bon ! À la fin de l'année. À nous six, quoi qu'il arrive."
+  },
+  {
+   "t": "Vous trinquez. Tu n'as jamais été aussi bien accueilli quelque part."
+  },
+  {
+   "t": "18h50. L'arrêt de bus. La nuit tombe tôt en cette saison.",
+   "lieu": "stop",
+   "h": "18:50"
+  },
+  {
+   "t": "Ton téléphone vibre : un nouveau groupe, « Terminale 2026 ». Six membres. Léa a déjà envoyé neuf émojis."
+  },
+  {
+   "t": "Tu souris dans le noir. Cette année allait être la meilleure."
+  }
+ ]
+}
