@@ -630,9 +630,8 @@
     poser($("#nom"), b.nom[0] * k, hb + b.nom[1] * k, b.nom[2] * k, b.nom[3] * k);
     const t = $("#texte");
     poser(t, b.texte[0] * k, hb + b.texte[1] * k, b.texte[2] * k, b.texte[3] * k);
-    t.style.padding = c(PAD[0]) + " " + c(PAD[1]);
-    t.style.setProperty("--fw", c(Math.max(0, (b.noeud.droite - b.texte[0]) * k - PAD[1] + 1)));
-    t.style.setProperty("--fh", c(Math.max(0, (b.noeud.bas - b.texte[1]) * k - PAD[0] + 0.6)));
+    const gauche = PAD[1] + Math.max(0, (b.noeud.droite - b.texte[0]) * k - PAD[1] + 1);
+    t.style.padding = c(PAD[0]) + " " + c(PAD[1]) + " " + c(PAD[0]) + " " + c(gauche);
     noeud($("#noeud1"), b.noeud, k, hb);
     G.panneauHaut = (hb + b.panneau[1] * k) * RATIO;               // haut du panneau en % de la hauteur : les sprites se posent dessus
 
