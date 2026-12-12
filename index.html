@@ -49,7 +49,7 @@
   /* Assombrissement GPU instantané (remplace filter: blur) */
   #menu::after, #jeu::after {
     content: ""; position: absolute; inset: 0;
-    background: rgba(15, 15, 25, 0.78); pointer-events: none;
+    background: rgba(0, 0, 0, 0); pointer-events: none;
     transition: background .25s; z-index: 15;
   }
   #menu.flou2::after, #jeu.flou2::after { background: rgba(0, 0, 0, 0.55); }
