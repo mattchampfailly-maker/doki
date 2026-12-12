@@ -1,13 +1,20 @@
-# Optionnel : crée une copie .webp (beaucoup plus légère) à côté de chaque image du jeu.
-# Usage : python optimiser.py  (à lancer dans le dossier yurei, nécessite : pip install pillow)
-# Ensuite, mets WEBP = true dans index.html. Les PNG d'origine ne sont pas touchés.
+# Convertit uniquement les PNG restants (place/overlay/*.png) en .webp allégés et redimensionnés (max 1200px de large).
+# Ne touche à aucun fichier .webp existant (lieux et sprites conservés à leur qualité d'origine).
+# Usage : python optimiser.py (à lancer dans le dossier yurei, nécessite : pip install pillow)
 import os
 from PIL import Image
+
+MAX_LARGEUR = 1200
+
 for racine, _, fichiers in os.walk("place"):
-    if "overlay" in racine:
-        continue
     for f in fichiers:
         nom, ext = os.path.splitext(f)
         if ext.lower() == ".png":
-            Image.open(os.path.join(racine, f)).save(os.path.join(racine, nom + ".webp"), "WEBP", quality=82, method=6)
-            print("ok", os.path.join(racine, nom + ".webp"))
+            chemin_src = os.path.join(racine, f)
+            chemin_dst = os.path.join(racine, nom + ".webp")
+            with Image.open(chemin_src) as im:
+                if im.width > MAX_LARGEUR:
+                    ratio = MAX_LARGEUR / im.width
+                    im = im.resize((MAX_LARGEUR, int(im.height * ratio)), Image.Resampling.LANCZOS)
+                im.save(chemin_dst, "WEBP", quality=88, method=6)
+            print("PNG -> WebP :", chemin_dst)
