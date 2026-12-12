@@ -311,9 +311,16 @@
   // ---------- Images : tout en .webp ----------
   const cache = {};
   function img(url) {
-    if (!cache[url]) cache[url] = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(im); im.src = url; });
-    return cache[url];
+  if (!cache[url]) {
+    cache[url] = new Promise(res => {
+      const im = new Image();
+      im.onload = () => im.decode().catch(() => {}).then(() => res(im));
+      im.onerror = () => res(im);
+      im.src = url;
+    });
   }
+  return cache[url];
+}
   const urlLieu = l => BASE + l + ".webp";
   const urlBarre = n => BASE + "overlay/bar-pa" + n + ".webp";
   const urlOv = f => BASE + "overlay/" + f + ".webp";
