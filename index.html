@@ -684,9 +684,8 @@
     poser($("#love-img"), bx - Lb.corps[0] * kw, hb + by - Lb.corps[1] * kw, Lb.w * kw, Lb.h * kw);
     poser($("#btn-love"), bx - 0.8, hb + by - 0.8, bw + 1.6, bh + 1.6);
     const fdroite = Math.max(b.noeud.droite * k + 1, bx + bw + Lb.gap), fbas = Math.max(b.noeud.bas * k + 0.6, by + bh + 0.6);
-    t.style.setProperty("--fw", c(Math.max(0, fdroite - b.texte[0] * k - PAD[1])));
-    t.style.setProperty("--fh", c(Math.max(0, fbas - b.texte[1] * k - PAD[0])));
-    noeud($("#noeud1"), b.noeud, k, hb);
+    const gauche = PAD[1] + Math.max(0, (b.noeud.droite - b.texte[0]) * k - PAD[1] + 1);
+    t.style.padding = c(PAD[0]) + " " + c(PAD[1]) + " " + c(PAD[0]) + " " + c(gauche);
     G.panneauHaut = (hb + b.panneau[1] * k) * RATIO;               // haut du panneau en % de la hauteur : les sprites se posent dessus
 
     // Barre PA : le centre de la pilule est calé sur "pcy"
