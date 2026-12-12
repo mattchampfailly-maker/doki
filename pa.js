@@ -4,7 +4,7 @@
 const PA_MAX = 200;
 const PA_COUT_ACTION = 2;
 const PA_GAIN = 60;
-const PA_INTERVALLE = 60000; // ms
+const PA_INTERVALLE = 600; // ms
 
 const PA = {
   pa: PA_MAX,
